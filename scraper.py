@@ -27,7 +27,7 @@ def send_notification(title, price, location, url):
         f"https://ntfy.sh/{NTFY_TOPIC}",
         data=message.encode("utf-8"),
         headers={
-            "Title": f"Thule gevonden: {title}".encode("utf-8"),
+            "Title": f"Dakkoffer gevonden: {title}".encode("utf-8"),
             "Click": url,
             "Tags": "car,package"
         }
@@ -37,7 +37,7 @@ def main():
     seen_ids = load_seen()
     
     search = SearchQuery(
-        query="Thule dakkoffer",
+        query="dakkoffer",
         zip_code="3079PS",      # Pas eventueel aan naar jouw postcode
         distance_km=90,         # Maximale afstand in km
         limit=15,
